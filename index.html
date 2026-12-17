@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Martin Kuncl — economist at the Bank of Canada. Research on monetary policy, household debt, macroprudential policy and financial intermediation.">
+    <meta name="author" content="Martin Kuncl">
+    <meta name="theme-color" content="#B22222">
+    <link rel="canonical" href="https://martinkuncl.github.io/">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Martin Kuncl">
+    <meta property="og:description" content="Economist at the Bank of Canada. Research on monetary policy, household debt, macroprudential policy and financial intermediation.">
+    <meta property="og:image" content="https://martinkuncl.github.io/picture.jpg">
+    <meta name="twitter:card" content="summary">
+    <title>Martin Kuncl - Personal Website</title>
+    <style>
+        :root {
+            --accent: #B22222;
+            --text: #1a1a1a;
+            --muted: #555;
+            --bg: #f9f9f9;
+            --panel: #fafafa;
+            --rule: #ddd;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 20px 30px;
+        }
+
+        /* Skip link */
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            background: #fff;
+            color: var(--text);
+            padding: 10px 16px;
+            z-index: 10;
+        }
+        .skip-link:focus { left: 8px; top: 8px; }
+
+        /* Visible keyboard focus everywhere */
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 2px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0 20px 0;
+        }
+
+        header h1 {
+            font-size: 2.4em;
+            font-weight: normal;
+            margin: 0;
+            color: var(--accent);
+            letter-spacing: 0.02em;
+        }
+
+        .divider {
+            height: 3px;
+            background-color: var(--accent);
+            margin: 20px 0;
+            border: none;
+        }
+
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            align-items: flex-start;
+        }
+
+        /* Image Content */
+        .image-content {
+            flex: 0 0 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-content img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+        }
+
+        /* Text Content */
+        .text-content { flex: 1 1 320px; }
+        .text-content p:first-child { margin-top: 0; }
+
+        /* Lead affiliation line */
+        .affiliation {
+            font-size: 1.15em;
+            margin: 0 0 2px 0;
+        }
+
+        .affiliation a {
+            color: var(--text);
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .affiliation a:hover {
+            text-decoration: none;
+            border-bottom-color: var(--text);
+        }
+
+        .affiliation-sub {
+            margin: 0 0 16px 0;
+            color: var(--muted);
+            font-size: 0.85em;
+        }
+
+        a { color: var(--text); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        .section { margin-top: 45px; }
+
+        .section h2 {
+            font-size: 1.6em;
+            font-weight: normal;
+            color: var(--accent);
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--rule);
+            padding-bottom: 8px;
+        }
+
+        .publication { margin-bottom: 30px; }
+
+        .publication h3 {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin: 0 0 4px 0;
+            line-height: 1.4;
+        }
+
+        .pub-authors { margin: 0 0 4px 0; color: var(--muted); }
+
+        .pub-links { margin: 0; }
+
+        .pub-meta {
+            margin: 6px 0 0 0;
+            color: var(--muted);
+            font-style: italic;
+            font-size: 0.95em;
+        }
+
+        /* Abstract toggle - simple text link with affordance */
+        .collapsible {
+            background: none;
+            color: var(--text);
+            cursor: pointer;
+            padding: 0;
+            border: none;
+            font: inherit;
+        }
+
+        .collapsible::before {
+            content: "\25B8\00a0"; /* ▸ */
+            color: var(--accent);
+            display: inline-block;
+        }
+
+        .collapsible[aria-expanded="true"]::before {
+            content: "\25BE\00a0"; /* ▾ */
+        }
+
+        .collapsible:hover { text-decoration: underline; }
+
+        .content {
+            padding: 12px 18px;
+            background-color: var(--panel);
+            border-left: 3px solid var(--accent);
+            margin: 10px 0;
+            font-size: 0.95em;
+            color: #333;
+        }
+
+        .content p { margin: 0; }
+
+        footer {
+            text-align: center;
+            margin: 50px 0 30px 0;
+            padding-top: 20px;
+            border-top: 1px solid var(--rule);
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        @media (min-width: 900px) {
+            .image-content { flex: 0 0 240px; }
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 15px 20px; }
+            .main-content { flex-direction: column; align-items: center; }
+            .text-content, .image-content { flex: 1 1 100%; }
+            .image-content { max-width: 220px; }
+            header h1 { font-size: 1.8em; }
+            .section h2 { font-size: 1.3em; }
+            .publication { margin-bottom: 25px; }
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --text: #e8e8e8;
+                --muted: #b5b5b5;
+                --bg: #151515;
+                --panel: #1e1e1e;
+                --rule: #333;
+                --accent: #e06a6a;
+            }
+            .content { color: var(--text); }
+            footer { color: var(--muted); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition: none !important; }
+        }
+
+        @media print {
+            body { background: #fff; color: #000; font-size: 11pt; }
+            .collapsible, .skip-link { display: none; }
+            .content { display: block !important; border-left: 2px solid #999; }
+            .content[hidden] { display: block !important; }
+            a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; color: #555; }
+        }
+    </style>
+</head>
+<body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="container">
+        <header>
+            <h1>Martin Kuncl</h1>
+        </header>
+
+        <hr class="divider">
+
+        <main id="main">
+        <div class="main-content">
+            <div class="image-content">
+                <img src="picture.jpg" alt="Portrait of Martin Kuncl" width="500" height="600">
+            </div>
+            <div class="text-content">
+                <p class="affiliation">Assistant Director, <a href="https://www.bankofcanada.ca/profile/martin-kuncl/" target="_blank" rel="noopener noreferrer">Bank of Canada</a></p>
+                <p class="affiliation-sub">Canadian Economic Analysis Department</p>
+                <p>My research studies monetary policy and its interaction with household indebtedness, macroprudential policy, and financial intermediation.</p>
+                <p><a href="CV_Martin_Kuncl.pdf" target="_blank" rel="noopener noreferrer">Curriculum vitae</a> &middot; <a href="mailto:mkuncl@bankofcanada.ca">mkuncl@bankofcanada.ca</a></p>
+                <p>The views expressed here are my own.</p>
+            </div>
+        </div>
+
+        <!-- Publications Section -->
+        <section class="section" aria-labelledby="publications">
+            <h2 id="publications">Publications</h2>
+
+            <article class="publication">
+                <h3>Monetary Policy and the Persistent Aggregate Effects of Wealth Redistribution</h3>
+                <p class="pub-authors">with <a href="https://www.bankofcanada.ca/profile/alexander-ueberfeldt/" target="_blank" rel="noopener noreferrer">Alexander Ueberfeldt</a></p>
+                <p class="pub-links">
+                    [<a href="KunclUeberfeldt_paper.pdf" target="_blank" rel="noopener noreferrer">paper</a>]
+                    [<button type="button" class="collapsible" aria-expanded="false">abstract</button>]
+                </p>
+                <div class="content" hidden>
+                    <p>Monetary easing redistributes from savers, some of whom are retired and not adjusting labor supply, to borrowers who reduce their labor supply. This results in persistently lower aggregate labor and output. Hence the interaction of labor supply heterogeneity with heterogeneity in net nominal positions of households creates a monetary policy trade-off whereby short-term economic stimulus is followed by lower output over the medium term. The policy trade-off is stronger in economies with more nominal household debt and a larger wealth share of retired households but weakened by a more aggressive monetary policy stance and under price-level targeting.</p>
+                </div>
+                <p class="pub-meta"><a href="https://doi.org/10.1016/j.jmoneco.2023.12.003" target="_blank" rel="noopener noreferrer">Journal of Monetary Economics 2024, Vol. 144</a></p>
+            </article>
+
+            <article class="publication">
+                <h3>Government Loan Guarantees, Market Liquidity and Lending Standards</h3>
+                <p class="pub-authors">with <a href="http://www.toniahnert.com/" target="_blank" rel="noopener noreferrer">Toni Ahnert</a></p>
+                <p class="pub-links">
+                    [<a href="LoanInsurance.pdf" target="_blank" rel="noopener noreferrer">paper</a>]
+                    [<button type="button" class="collapsible" aria-expanded="false">abstract</button>]
+                </p>
+                <div class="content" hidden>
+                    <p>We study third-party loan guarantees in a model in which lenders can screen and sell loans before maturity when in need of liquidity. Loan guarantees improve market liquidity, reduce lending standards, and can have a positive overall welfare effect. Guarantees improve the average quality of <em>non-guaranteed</em> loans traded and thus the market liquidity of these loans due to selection. This positive pecuniary externality provides a rationale for guarantee subsidies. Our results contribute to a debate about reforming government-sponsored mortgage guarantees by Fannie Mae and Freddie Mac, suggesting that the excessively high subsidies to these guarantees should be reduced but not completely eliminated.</p>
+                </div>
+                <p class="pub-meta"><a href="https://doi.org/10.1287/mnsc.2022.01571" target="_blank" rel="noopener noreferrer">Management Science 2024, Vol. 70(7)</a></p>
+            </article>
+			
+			<article class="publication">
+                <h3>Neutral Rate of Interest in a Small Open Economy: The Case of Canada</h3>
+                <p class="pub-authors">with <a href="https://sites.google.com/site/dimitrymatveev/home" target="_blank" rel="noopener noreferrer">Dmitry Matveev</a></p>
+                <p class="pub-links">
+                    [<a href="https://www.bankofcanada.ca/wp-content/uploads/2023/02/sdp2023-5.pdf" target="_blank" rel="noopener noreferrer">paper</a>]
+                    [<button type="button" class="collapsible" aria-expanded="false">abstract</button>]
+                </p>
+                <div class="content" hidden>
+                    <p>The neutral rate of interest is an important concept and communication tool for central banks. We develop a structural macroeconomic model to study the determinants of the neutral real rate of interest in a small open economy. The model captures domestic factors such as population aging, declining productivity, rising government debt, and inequality. Foreign factors are captured by changes in the global neutral real rate. We use the model to evaluate secular dynamics of the neutral rate in Canada from 1980--2018 and find that changes in both foreign and domestic factors resulted in a protracted neutral rate decline.</p>
+                </div>
+                <p class="pub-meta"><a href="https://doi.org/10.1111/caje.70024" target="_blank" rel="noopener noreferrer">Canadian Journal of Economics 2025, Vol. 58(3)</a></p>
+            </article>
+
+            <article class="publication">
+                <h3>Securitization under Asymmetric Information over the Business Cycle</h3>
+                <p class="pub-links">
+                    [<a href="Securitization_over_business_cycle.pdf" target="_blank" rel="noopener noreferrer">paper</a>]
+                    [<a href="Securitization_over_business_cycle_Appendix.pdf" target="_blank" rel="noopener noreferrer">appendix</a>]
+                    [<button type="button" class="collapsible" aria-expanded="false">abstract</button>]
+                </p>
+                <div class="content" hidden>
+                    <p>This paper studies the efficiency of financial intermediation through securitization in a model with heterogeneous lending opportunities and asymmetric information about the quality of securities. Issuers of securities can signal their quality by providing recourse to security buyers. I find that signaling increases the variation in the degree of asymmetric information over the business cycle, which creates the documented growth asymmetry in the cycle. In particular, in the boom stage of the business cycle, security quality remains private information and lower-quality securities accumulate on the balance sheets of lenders. This inefficient allocation of capital implies a deeper drop in output in a subsequent recession proportional to the length of the preceding boom.</p>
+                </div>
+                <p class="pub-meta"><a href="https://doi.org/10.1016/j.euroecorev.2018.09.001" target="_blank" rel="noopener noreferrer">European Economic Review 2019, Vol. 111</a></p>
+                <p class="pub-meta">Awards: Czech Economic Society Young Economist of the Year 2013 (1st place); XXI MBF Conference Young Economist Best Paper Award</p>
+            </article>
+        </section>
+
+        <!-- Working Papers Section -->
+        <section class="section" aria-labelledby="working-papers">
+            <h2 id="working-papers">Working Papers</h2>
+			
+			<article class="publication">
+                <h3>The Prudential Toolkit with Shadow Banking</h3>
+                <p class="pub-authors">with <a href="https://www.darden.virginia.edu/faculty-research/directory/kinda-hachem" target="_blank" rel="noopener noreferrer">Kinda Hachem</a></p>
+                <p class="pub-links">
+                    [<a href="https://www.bankofcanada.ca/wp-content/uploads/2025/03/swp2025-9.pdf" target="_blank" rel="noopener noreferrer">paper</a>]
+                    [<button type="button" class="collapsible" aria-expanded="false">abstract</button>]
+                </p>
+                <div class="content" hidden>
+                    <p>Several countries now require banks or money market funds to impose state-contingent costs on short-term creditors to absorb financial stress. We study these requirements as part of the broader prudential toolkit in a model with five key ingredients: banks may face an aggregate stress state with high withdrawals; a fire-sale externality motivates a mix of non-contingent and state-contingent regulation; banks may use shadow technologies to circumvent regulation; parameters of the shadow technologies may be private information; and bailouts may occur. We characterize the optimal policy for various combinations of these ingredients and demonstrate that the threat of shadow activities constrains state-contingent regulation more than noncontingent regulation, especially when imperfect information and limited commitment coexist. The planner triggers shadow activities with positive probability under imperfect information, and shadow activities that deplete resources in the stress state elicit larger bailouts under limited commitment, rendering the requirement of state-contingent costs a weak instrument.</p>
+                </div>
+                <p class="pub-meta"><a href="https://www.bankofcanada.ca/2025/03/staff-working-paper-2025-9/" target="_blank" rel="noopener noreferrer">Bank of Canada Staff Working Paper 2025-9</a></p>
+                <p class="pub-meta"><a href="https://www.newyorkfed.org/research/staff_reports/sr1142.html" target="_blank" rel="noopener noreferrer">Federal Reserve Bank of New York Staff Report No. 1142</a></p>
+            </article>
+        </section>
+
+        <!-- Work in Progress Section -->
+        <section class="section" aria-labelledby="work-in-progress">
+            <h2 id="work-in-progress">Work in Progress</h2>
+           
+            <article class="publication">
+                <h3>Immigration, Housing Demand, and the Reallocation of Productive Capital</h3>
+                <p class="pub-authors">with <a href="https://sites.google.com/site/julienjchampagnephd/" target="_blank" rel="noopener noreferrer">Julien Champagne</a>,
+                <a href="https://www.bankofcanada.ca/profile/christopher-hajzler/" target="_blank" rel="noopener noreferrer">Chris Hajzler</a> and
+                <a href="https://www.bankofcanada.ca/profile/alexander-ueberfeldt/" target="_blank" rel="noopener noreferrer">Alexander Ueberfeldt</a></p>
+            </article>
+              
+
+            <!--<div class="publication">
+                <b>Government-backed mortgage insurance in a New-Keynesian model with moral hazard</b> 
+                <br><br>
+            </div>
+
+             <div class="publication">
+                <b>Monetary policy and macro-prudential regulation: The importance of household heterogeneity</b> (with <a href="https://www.bankofcanada.ca/profile/alexander-ueberfeldt/" target="_blank" rel="noopener noreferrer">Alexander Ueberfeldt</a>)
+                <br><br> 
+            </div> -->
+        </section>
+
+        <!-- Policy Papers Section -->
+        <section class="section" aria-labelledby="policy-papers">
+            <h2 id="policy-papers">Policy Papers</h2>
+
+            <article class="publication">
+                <h3><a href="https://www.bankofcanada.ca/wp-content/uploads/2026/09/sap2026-47.pdf" target="_blank" rel="noopener noreferrer">PRIMA: The Bank of Canada’s New Projection and Policy-Analysis Model—An Overview</a></h3>
+                <p class="pub-authors">with D. Coletti, M. Harding, D. Matveev, T. &Ouml;zden and Y. Zhang</p>
+                <p class="pub-meta">Staff Analytical Paper 2026-47</p>
+            </article>
+
+            <article class="publication">
+                <h3><a href="https://www.bankofcanada.ca/2022/04/staff-analytical-note-2022-3/" target="_blank" rel="noopener noreferrer">Potential Output and the Neutral Rate in Canada: 2022 Reassessment</a></h3>
+                <p class="pub-authors">with G. Faucher, C. Hajzler, D. Matveev, Y. Park and T. Taskin</p>
+                <p class="pub-meta">Staff Analytical Note 2022-3</p>
+            </article>
+            <article class="publication">
+                <h3><a href="https://www.bankofcanada.ca/2021/08/staff-analytical-note-2021-17/" target="_blank" rel="noopener noreferrer">The Uneven Economic Consequences of COVID-19: A Structural Analysis</a></h3>
+                <p class="pub-authors">with A. McWhirter and A. Ueberfeldt</p>
+                <p class="pub-meta">Staff Analytical Note 2021-17</p>
+            </article>
+            <article class="publication">
+                <h3><a href="https://www.bankofcanada.ca/2021/04/staff-analytical-note-2021-6/" target="_blank" rel="noopener noreferrer">Potential Output and the Neutral Rate in Canada: 2021 Update</a></h3>
+                <p class="pub-authors">with D. Brouillette, G. Faucher, A. McWhirter and Y. Park</p>
+                <p class="pub-meta">Staff Analytical Note 2021-6</p>
+            </article>
+            <article class="publication">
+                <h3><a href="https://www.bankofcanada.ca/2016/08/staff-analytical-note-2016-12/" target="_blank" rel="noopener noreferrer">Assessment of the Effects of Macroprudential Tightening in Canada</a></h3>
+                <p class="pub-meta">Staff Analytical Note 2016-12</p>
+            </article>
+        </section>
+
+        <!-- Older Working Papers Section -->
+        <!--<section class="section" aria-labelledby="older-papers">
+            <h2 id="older-papers">Earlier research</h2>
+
+            <article class="publication">
+                <h3>Fragility of Resale Markets for Securitized Assets and Policy of Asset Purchases</h3>
+                <p class="pub-links">
+                    [<a href="https://www.bankofcanada.ca/wp-content/uploads/2016/10/swp2016-46.pdf" target="_blank" rel="noopener noreferrer">paper</a>]
+                    [<button type="button" class="collapsible" aria-expanded="false">abstract</button>]
+                </p>
+                <div class="content" hidden>
+                    <p>Markets for securitized assets were characterized by high liquidity prior to the recent financial crisis and by a sudden market dry-up at the onset of the crisis. A general equilibrium model with heterogeneous investment opportunities and information frictions predicts that, in boom periods or mild recessions, the degree of adverse selection in resale markets for securitized assets is limited because of the reputation-based guarantees by asset originators. This supports investment and output. However, in a deep recession, characterized by high dispersion of asset qualities, there is a sudden surge in adverse selection due to an economy-wide default on reputation-based guarantees, which persistently depresses the output in the economy. Government policy of asset purchases limits the negative effects of adverse selection on the real economy, but may create a negative moral hazard problem.</p>
+                </div>
+                <p class="pub-meta">Bank of Canada Staff Working Paper 2016-46</p>
+            </article>
+        </section> -->
+        </main>
+
+        <footer>
+            <p>The views expressed on this website are my own and should not be attributed to the Bank of Canada.</p>
+            <p>Last updated: <time datetime="2026-10">October 2026</time></p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll(".collapsible").forEach(function (btn) {
+                var panel = btn.closest(".pub-links")
+                    ? btn.closest(".pub-links").nextElementSibling
+                    : btn.nextElementSibling;
+                if (!panel) return;
+                btn.setAttribute("aria-expanded", "false");
+                panel.hidden = true;
+                btn.addEventListener("click", function () {
+                    var open = btn.getAttribute("aria-expanded") === "true";
+                    btn.setAttribute("aria-expanded", String(!open));
+                    panel.hidden = open;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
